@@ -1,0 +1,51 @@
+- name: Install microk8s
+  become: true
+  hosts: master
+  tasks:
+    - community.general.snap:
+        classic: true
+        channel: 1.35
+        name:
+          - microk8s
+
+- name: Adding user to group
+  become: true
+  hosts: master
+  tasks:
+    - user:
+        name: robu
+        groups: microk8s
+        append: true
+    - meta: reset_connection
+
+- name: Change kube folder ownership
+  become: true
+  hosts: master
+  tasks:
+    - file:
+        path: /home/robu/.kube
+        owner: robu
+        group: robu
+        state: directory
+
+- name: Enable microk8s common modules
+  hosts: master
+  tasks: 
+    - command: microk8s enable dns
+      become: true
+    - command: microk8s enable cert-manager
+      become: true
+    - command: microk8s enable ingress
+      become: true
+    - command: microk8s enable hostpath-storage
+      become: true
+
+- name: Enable microk8s community modules
+  hosts: master
+  tasks: 
+    - command: microk8s enable community
+      become: true
+    # Since Gateway CRDs are already installed via the ingress add-on they are skipped here
+    - ansible.builtin.shell:
+        cmd: "microk8s linkerd install --set enableHttpRoutes=false | microk8s kubectl apply -f -"
+      become: true

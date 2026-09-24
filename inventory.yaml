@@ -1,0 +1,6 @@
+# microk8s cluster "olympus"
+kubernetes:
+  hosts:
+    master:
+      ansible_host: artemis.local
+      ansible_user: ansible
