@@ -8,3 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+
+# macOS files
+.DS_Store
+
+# Generated certificates and client credentials
+*.crt
+*kubeconfig*.yaml
+secrets.env

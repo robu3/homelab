@@ -1,0 +1,25 @@
+# Blocky is used custom DNS resolution.
+# A LoadBalancer resource is used to ensure it is independent
+# from other ingress resources.
+apiVersion: v1
+kind: Service
+metadata:
+  name: blocky
+  namespace: blocky
+spec:
+  selector:
+    app: blocky
+  type: LoadBalancer 
+  ports:
+    - name: dns-udp
+      port: 53
+      targetPort: 53
+      protocol: UDP
+    - name: dns-tcp
+      port: 53
+      targetPort: 53
+      protocol: TCP
+    - name: http
+      port: 4000
+      targetPort: 4000
+      protocol: TCP

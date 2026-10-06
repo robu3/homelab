@@ -1,0 +1,26 @@
+# Set custom DNS entries here.
+# Command to get Traefik's (ingress) IP:
+#    kubectl get gateway traefik-gateway -n ingress -o jsonpath='{.status.addresses[0].value}'
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: blocky-config
+  namespace: blocky
+data:
+  config.yml: |
+    upstreams:
+      groups:
+        default:
+          # Standard UDP/TCP resolver
+          # Google
+          - 8.8.8.8
+          # Cloudflare
+          - 1.1.1.1
+
+    ports:
+      dns: 53
+      http: 4000
+
+    customDNS:
+      mapping:
+        "dex.olympus.lan": 192.168.10.201

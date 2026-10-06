@@ -43,8 +43,10 @@
       become: true
     - command: microk8s enable hostpath-storage
       become: true
+    - command: microk8s enable metallb 192.168.10.130-192.168.10.200
+      become: true
 
-- name: Enable microk8s community modules
+- name: Enable microk8s community modules (e.g., Linkerd)
   tags: microk8s
   hosts: master
   tasks: 

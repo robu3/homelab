@@ -1,0 +1,14 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: whoami-gateway
+  namespace: whoami
+spec:
+  gatewayClassName: traefik # Ties into the MicroK8s Traefik engine
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 8000
+    allowedRoutes:
+      namespaces:
+        from: Same
