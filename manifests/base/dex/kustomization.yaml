@@ -1,0 +1,80 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dex
+
+resources:
+  - namespace.yaml
+  - cert-manager.yaml
+  - dex-rbac.yaml
+  - dex-deployment.yaml
+  - dex-service.yaml
+  - cluster-rbac.yaml
+  - gateway.yaml
+  - http-route.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: dex-params
+    namespace: dex
+    envs:
+      - params.env
+  - name: dex-config
+    namespace: dex
+    files:
+      - config.yaml=dex-config.yaml
+
+secretGenerator:
+  - name: dex-github-credentials
+    namespace: dex
+    envs:
+      - secrets.env
+
+replacements:
+  - source:
+      kind: ConfigMap
+      name: dex-params
+      fieldPath: data.DEX_DOMAIN
+    targets:
+      - select:
+          kind: Certificate
+          name: dex-tls
+        fieldPaths:
+          - spec.dnsNames.0
+      - select:
+          kind: Ingress
+          name: dex
+        fieldPaths:
+          - spec.rules.0.host
+          - spec.tls.0.hosts.0
+  - source:
+      kind: ConfigMap
+      name: dex-params
+      fieldPath: data.DEX_ADMIN_GROUP
+    targets:
+      - select:
+          kind: ClusterRoleBinding
+          name: dex-cluster-admins
+        fieldPaths:
+          - subjects.0.name
+  - source:
+      kind: ConfigMap
+      name: dex-params
+      fieldPath: data.DEX_VIEWER_GROUP
+    targets:
+      - select:
+          kind: ClusterRoleBinding
+          name: dex-cluster-viewers
+        fieldPaths:
+          - subjects.0.name
+  - source:
+      kind: ConfigMap
+      name: dex-params
+      fieldPath: data.DEX_DEVELOPER_GROUP
+    targets:
+      - select:
+          kind: RoleBinding
+          name: dex-developers-namespace
+        fieldPaths:
+          - subjects.0.name

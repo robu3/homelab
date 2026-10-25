@@ -24,3 +24,4 @@ data:
     customDNS:
       mapping:
         "dex.olympus.lan": 192.168.10.201
+        "whoami.olympus.lan": 192.168.10.201

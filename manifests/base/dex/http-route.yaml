@@ -1,0 +1,19 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dex-http-route
+  namespace: dex
+spec:
+  parentRefs:
+  - kind: Gateway
+    name: dex-gateway
+  hostnames:
+  - "dex.olympus.lan"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: dex
+      port: 5556

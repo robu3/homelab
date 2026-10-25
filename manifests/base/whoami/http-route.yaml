@@ -7,6 +7,8 @@ spec:
   parentRefs:
   - kind: Gateway
     name: whoami-gateway
+  hostnames:
+  - "whoami.olympus.lan"
   rules:
   - matches:
     - path:

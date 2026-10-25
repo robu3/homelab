@@ -1,0 +1,46 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: dex-selfsigned-issuer
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: dex-ca-cert
+  namespace: dex
+spec:
+  isCA: true
+  commonName: dex-ca
+  secretName: dex-ca-key-pair
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: dex-selfsigned-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: dex-ca-issuer
+  namespace: dex
+spec:
+  ca:
+    secretName: dex-ca-key-pair
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: dex-tls
+  namespace: dex
+spec:
+  secretName: dex-tls
+  dnsNames:
+    - placeholder.domain
+  issuerRef:
+    name: dex-ca-issuer
+    kind: Issuer
+    group: cert-manager.io
