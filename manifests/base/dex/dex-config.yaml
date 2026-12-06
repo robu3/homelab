@@ -1,4 +1,4 @@
-issuer: http://dex.olympus.lan
+issuer: https://dex.olympus.lan
 storage:
   type: kubernetes
   config:
@@ -14,16 +14,10 @@ connectors:
     config:
       clientID: $GITHUB_CLIENT_ID
       clientSecret: $GITHUB_CLIENT_SECRET
-      redirectURI: http://dex.olympus.lan/dex/callback
-      # Optional: Restrict and map to GitHub organization teams
-      # orgs:
-      #   - name: your-org
-      #     teams:
-      #       - admins
-      #       - viewers
-      #       - developers
-      # loadAllGroups: true
-      # teamNameField: slug
+      redirectURI: https://dex.olympus.lan/callback
+      # Expose organization names as groups. Users outside the homelab
+      # organization can authenticate, but receive no Kubernetes permissions.
+      loadAllGroups: true
 oauth2:
   responseTypes: ["code", "token", "id_token"]
   skipApprovalScreen: true
@@ -33,4 +27,4 @@ staticClients:
       - 'http://localhost:8000'
       - 'http://localhost:18000'
     name: 'Kubernetes CLI (kubelogin)'
-    secret: olympus-dex-client-secret
+    secretEnv: KUBERNETES_CLIENT_SECRET

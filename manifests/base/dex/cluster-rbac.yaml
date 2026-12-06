@@ -3,8 +3,8 @@ kind: ClusterRoleBinding
 metadata:
   name: dex-cluster-admins
 subjects:
-  - kind: Group
-    name: placeholder-admin-group
+  - kind: User
+    name: dex:robuuuuuuu@gmail.com
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
@@ -17,23 +17,9 @@ metadata:
   name: dex-cluster-viewers
 subjects:
   - kind: Group
-    name: placeholder-viewer-group
+    name: placeholder-member-group
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
   name: view
-  apiGroup: rbac.authorization.k8s.io
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: dex-developers-namespace
-  namespace: default
-subjects:
-  - kind: Group
-    name: placeholder-developer-group
-    apiGroup: rbac.authorization.k8s.io
-roleRef:
-  kind: ClusterRole
-  name: edit
   apiGroup: rbac.authorization.k8s.io

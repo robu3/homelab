@@ -1,32 +1,8 @@
-# Dex & OIDC Configuration for olympus cluster
-dex_domain: "dex.olympus.local"
-dex_client_id: "kubernetes"
-dex_client_secret: "olympus-dex-client-secret"
-dex_ca_apiserver_path: "/var/snap/microk8s/current/certs/dex-ca.crt"
-k8s_api_server_host: "artemis.local"
-
-# GitHub OAuth App credentials
-# Replace with your OAuth App values or override via Ansible Vault / extra vars:
-# uv run ansible-playbook ... -e "github_client_id=xxx github_client_secret=yyy"
-github_client_id: "CHANGE_ME_GITHUB_CLIENT_ID"
-github_client_secret: "CHANGE_ME_GITHUB_CLIENT_SECRET"
-
-# GitHub Organization & Team Filtering (Optional)
-# If github_org is set (e.g. 'myorg'), Dex retrieves groups matching organization teams.
-github_org: ""
-github_teams: []
-dex_github_load_all_groups: false
-
-# RBAC Group Mappings
-# Kubernetes API Server applies '--oidc-groups-prefix=dex:'
-# Default mappings:
-dex_rbac_admin_group: "dex:admins"
-dex_rbac_viewer_group: "dex:viewers"
-dex_rbac_developer_group: "dex:developers"
-dex_developer_namespace: "default"
-
-# Direct User Bindings (Optional: email or username)
-# Useful for immediate access before team membership is propagated
-dex_admin_users: []
-dex_viewer_users: []
-dex_developer_users: []
+# Dex & OIDC settings for the olympus cluster
+dex_domain: dex.olympus.lan
+dex_gateway_ip: 192.168.10.201
+dex_client_id: kubernetes
+dex_ca_apiserver_path: /var/snap/microk8s/current/certs/dex-ca.crt
+k8s_api_server_host: 192.168.10.129
+k8s_api_server_port: 16443
+dex_admin_email: robuuuuuuu@gmail.com

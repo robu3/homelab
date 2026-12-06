@@ -11,9 +11,7 @@ resources:
   - cluster-rbac.yaml
   - gateway.yaml
   - http-route.yaml
-
-generatorOptions:
-  disableNameSuffixHash: true
+  - sealed-secret.yaml
 
 configMapGenerator:
   - name: dex-params
@@ -24,12 +22,6 @@ configMapGenerator:
     namespace: dex
     files:
       - config.yaml=dex-config.yaml
-
-secretGenerator:
-  - name: dex-github-credentials
-    namespace: dex
-    envs:
-      - secrets.env
 
 replacements:
   - source:
@@ -43,38 +35,17 @@ replacements:
         fieldPaths:
           - spec.dnsNames.0
       - select:
-          kind: Ingress
-          name: dex
+          kind: HTTPRoute
+          name: dex-http-route
         fieldPaths:
-          - spec.rules.0.host
-          - spec.tls.0.hosts.0
+          - spec.hostnames.0
   - source:
       kind: ConfigMap
       name: dex-params
-      fieldPath: data.DEX_ADMIN_GROUP
-    targets:
-      - select:
-          kind: ClusterRoleBinding
-          name: dex-cluster-admins
-        fieldPaths:
-          - subjects.0.name
-  - source:
-      kind: ConfigMap
-      name: dex-params
-      fieldPath: data.DEX_VIEWER_GROUP
+      fieldPath: data.DEX_MEMBER_GROUP
     targets:
       - select:
           kind: ClusterRoleBinding
           name: dex-cluster-viewers
-        fieldPaths:
-          - subjects.0.name
-  - source:
-      kind: ConfigMap
-      name: dex-params
-      fieldPath: data.DEX_DEVELOPER_GROUP
-    targets:
-      - select:
-          kind: RoleBinding
-          name: dex-developers-namespace
         fieldPaths:
           - subjects.0.name

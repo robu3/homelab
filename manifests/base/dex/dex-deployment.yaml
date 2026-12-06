@@ -36,13 +36,18 @@ spec:
             - name: GITHUB_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: dex-github-credentials
+                  name: dex-oauth-credentials
                   key: client-id
             - name: GITHUB_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: dex-github-credentials
+                  name: dex-oauth-credentials
                   key: client-secret
+            - name: KUBERNETES_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dex-oauth-credentials
+                  key: kubernetes-client-secret
           volumeMounts:
             - name: config
               mountPath: /etc/dex/cfg

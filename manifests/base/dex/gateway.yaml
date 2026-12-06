@@ -5,9 +5,14 @@ metadata:
 spec:
   gatewayClassName: traefik # Ties into the MicroK8s Traefik engine
   listeners:
-  - name: http
-    protocol: HTTP
-    port: 8000
+  - name: https
+    protocol: HTTPS
+    port: 8443
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - kind: Secret
+        name: dex-tls
     allowedRoutes:
       namespaces:
         from: Same
